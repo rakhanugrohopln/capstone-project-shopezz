@@ -1,0 +1,14 @@
+node_modules
+Client/node_modules
+Server/node_modules
+Client/dist
+.env
+.env.local
+.git
+documentation
+tests
+database/backup
+Server/uploads/*
+!Server/uploads/.gitkeep
+*.log
+01_ShopEZ_Project_Code.zip

@@ -1,0 +1,22 @@
+{
+  "name": "shopez",
+  "version": "1.0.0",
+  "description": "ShopEZ: One-Stop Shop for Online Purchases — Full-Stack MERN E-Commerce Platform",
+  "private": true,
+  "scripts": {
+    "install:all": "npm --prefix Server install && npm --prefix Client install",
+    "dev:server": "npm --prefix Server run dev",
+    "dev:client": "npm --prefix Client run dev",
+    "build:client": "npm --prefix Client run build",
+    "seed": "npm --prefix Server run seed",
+    "test:server": "npm --prefix Server test",
+    "test:client": "npm --prefix Client test",
+    "test:e2e": "npx playwright test",
+    "docker:up": "docker compose up -d --build",
+    "docker:down": "docker compose down",
+    "docker:status": "docker compose ps"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0"
+  }
+}

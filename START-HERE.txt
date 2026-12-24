@@ -1,0 +1,29 @@
+ShopEZ: One-Stop Shop for Online Purchases
+==========================================
+
+QUICK START (WINDOWS):
+1. Ensure Docker Desktop is installed and running.
+2. Double-click START-SHOPEZ.cmd
+   (Or run the PowerShell command from README.md)
+3. The script checks ports, prepares local environment files, starts MongoDB
+   as a single-node replica set, seeds the initial administrator account and
+   63-product catalog, starts the backend API and React storefront, waits for
+   health checks, and opens the storefront in your default browser.
+
+STOPPING SHOPEZ:
+- Double-click STOP-SHOPEZ.cmd
+  (Preserves MongoDB database volume and uploaded product images.)
+
+OTHER COMMANDS:
+- CHECK-STATUS.cmd     Verify container health and API status
+- RESTART-SHOPEZ.cmd   Restart ShopEZ containers
+- BACKUP-DATABASE.cmd  Create a compressed MongoDB backup in database\backup\
+- TEST-SHOPEZ.cmd      Run automated backend, frontend, and E2E tests
+
+LOCAL ACCESS:
+- Customer Storefront:  Uses CLIENT_PORT from .env (default 5173; switches automatically if occupied)
+- Administrator Login:  /admin/login (administrator-only authentication)
+- Mailpit Test Inbox:   http://localhost:8025 (or MAILPIT_UI_PORT from .env)
+
+Note: Simulated bank transfer and digital wallet payment methods do not process
+real payments or collect payment card data.

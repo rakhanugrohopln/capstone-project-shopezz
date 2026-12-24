@@ -1,0 +1,75 @@
+# Dependencies
+node_modules/
+**/node_modules/
+
+# Environment variables (keep safe examples only)
+.env
+.env.*
+**/.env
+**/.env.*
+!.env.example
+!**/.env.example
+
+# Build outputs & caches
+dist/
+**/dist/
+build/
+.vite/
+.cache/
+
+# Database data & backups
+mongodb-data/
+mongo-data/
+database/backup/
+database/backups/
+*.bson
+*.archive
+*.dump
+*.gz
+
+# Runtime uploads (preserve directory placeholder)
+Server/uploads/*
+!Server/uploads/.gitkeep
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+
+# Security & secrets
+*.pem
+*.key
+*.pfx
+*.p12
+*.crt
+credentials.json
+secrets.json
+.cloudflared/
+**/.cloudflared/
+
+# Testing artifacts
+coverage/
+playwright-report/
+test-results/
+.auth/
+storageState.json
+
+# IDE
+.idea/
+.vscode/
+
+# Operating system
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temporary files
+tmp/
+temp/
+*.tmp
+
+# Generated release packages
+*.zip
+*.rar
+*.7z
