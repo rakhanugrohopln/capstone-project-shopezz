@@ -113,6 +113,30 @@ export const getCurrentAdmin = asyncHandler(async (req, res) => {
   });
 });
 
+// Public session-status probe returning 200 to prevent noisy 401 console errors on /admin/login
+export const getAuthSessionStatus = asyncHandler(async (req, res) => {
+  if (!req.session || !req.session.adminId || req.session.role !== 'admin') {
+    return res.json({ success: true, authenticated: false, user: null });
+  }
+  const admin = await User.findById(req.session.adminId).select('-passwordHash');
+  if (!admin || !admin.isActive || admin.role !== 'admin' || req.session.passwordVersion !== admin.passwordVersion) {
+    return res.json({ success: true, authenticated: false, user: null });
+  }
+  res.json({
+    success: true,
+    authenticated: true,
+    user: {
+      id: admin._id,
+      username: admin.username,
+      fullName: admin.fullName,
+      email: admin.email || null,
+      role: admin.role,
+      lastLogin: admin.lastLogin,
+      createdAt: admin.createdAt,
+    },
+  });
+});
+
 export const changeAdminPassword = asyncHandler(async (req, res) => {
   const { currentPassword, newPassword } = req.validatedBody;
   const user = await User.findById(req.admin._id).select('+passwordHash');

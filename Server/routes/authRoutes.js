@@ -4,6 +4,7 @@ import {
   loginAdmin,
   logoutAdmin,
   getCurrentAdmin,
+  getAuthSessionStatus,
   changeAdminPassword,
 } from '../controllers/authController.js';
 import { requireAdmin } from '../middleware/authMiddleware.js';
@@ -13,6 +14,7 @@ import { validateBody, loginSchema, changePasswordSchema } from '../validators/s
 const router = Router();
 
 router.get('/csrf', getCsrfToken);
+router.get('/session', getAuthSessionStatus);
 router.post('/login', loginLimiter, validateBody(loginSchema), loginAdmin);
 router.post('/logout', logoutAdmin);
 router.get('/me', requireAdmin, getCurrentAdmin);

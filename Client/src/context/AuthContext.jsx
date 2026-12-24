@@ -11,8 +11,8 @@ export function AuthProvider({ children }) {
 
   const checkSession = useCallback(async () => {
     try {
-      const { data } = await api.get('/auth/me');
-      setAdmin(data.user || null);
+      const { data } = await api.get('/auth/session');
+      setAdmin(data?.authenticated ? data.user : null);
     } catch {
       setAdmin(null);
     } finally {

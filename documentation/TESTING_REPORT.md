@@ -17,6 +17,6 @@ All tests below were executed against real MongoDB 7.0 replica-set transactions,
 - Negative checks: missing `/api/*` → **`404` JSON**; missing `/uploads/*` → **`404`**; unknown `Host` header → **`403`**.
 - CORS preflight (`OPTIONS /api/auth/login`) → **`204`** with `Access-Control-Allow-Origin: https://shopez.rakhaproject.web.id` and `Access-Control-Allow-Credentials: true`.
 - Cookies over HTTPS: `Secure; SameSite=Lax` (plus `HttpOnly` on session cookies).
-- Browser audit: `0` broken homepage images, `0` mixed-content HTTP requests, `0` storefront console errors (`2` expected `401` console entries on unauthenticated `/admin/login` checking `/api/auth/me`).
+- Browser audit: `0` broken homepage images, `0` mixed-content HTTP requests, **`0` console errors** across storefront and `/admin/login`, **`0` failed network requests (`>= 400`)** (session probe uses `GET /api/auth/session` returning `200 { authenticated: false }`, while `/api/auth/me` and `/api/admin/*` strictly enforce `401`).
 - Mailpit capture verified: `Order Confirmation — SEZ-20261224-000001 | ShopEZ`.
 - Restart persistence verified after `docker compose restart shopez-mongodb shopez-server`: `63` active products, `Gold Bangle` stock `7`, rating `5.0 (1)`.
