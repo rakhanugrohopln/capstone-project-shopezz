@@ -5,8 +5,8 @@
 1. Install and start **Docker Desktop**.
 2. Clone the repository and enter the project folder:
    ```powershell
-   git clone <YOUR_GITHUB_REPOSITORY_URL>
-   cd ShopEZ-One-Stop-Shop-for-Online-Purchases
+   git clone https://github.com/rakhanugrohopln/capstone-project-shopezz.git
+   cd capstone-project-shopezz
    ```
 3. Copy `.env.example` to `.env` and populate private values:
    - Generate strong random hex values for `SESSION_SECRET`, `GUEST_COOKIE_SECRET`, and `CSRF_SECRET`.

@@ -8,10 +8,12 @@
 ![Docker](https://img.shields.io/badge/Docker%20Compose-rs0-2496ED?logo=docker&logoColor=white)
 ![Tailwind CSS](https://img.shields.io/badge/Tailwind%20CSS-3.4-06B6D4?logo=tailwindcss&logoColor=white)
 
-A full-stack e-commerce platform built with **MongoDB, Express.js, React.js, and Node.js**, featuring guest checkout, product management, inventory control, order processing, and sales analytics.
+A full-stack e-commerce application built with **MongoDB, Express.js, React.js, and Node.js**, featuring product management, guest checkout, inventory management, order processing, and sales analytics.
 
 **Author:** Rakha Nugroho  
 **Project Type:** MongoDB MERN Developer Capstone Project  
+**Live Application:** [https://shopez.rakhaproject.web.id](https://shopez.rakhaproject.web.id) *(verified healthy)*  
+**Repository:** [https://github.com/rakhanugrohopln/capstone-project-shopezz](https://github.com/rakhanugrohopln/capstone-project-shopezz)  
 **Application Language:** English  
 **Default Currency:** Indonesian Rupiah (`IDR` / `Rp`)  
 **Reporting Timezone:** `Asia/Jakarta`
@@ -302,8 +304,8 @@ ShopEZ-One-Stop-Shop-for-Online-Purchases/
 See the complete step-by-step guide in [documentation/INSTALLATION_GUIDE.md](documentation/INSTALLATION_GUIDE.md).
 
 ```bash
-git clone <YOUR_GITHUB_REPOSITORY_URL>
-cd ShopEZ-One-Stop-Shop-for-Online-Purchases
+git clone https://github.com/rakhanugrohopln/capstone-project-shopezz.git
+cd capstone-project-shopezz
 cp .env.example .env
 # Populate private SESSION_SECRET, GUEST_COOKIE_SECRET, CSRF_SECRET, INITIAL_ADMIN_USERNAME, and INITIAL_ADMIN_PASSWORD in .env
 ```
@@ -341,13 +343,14 @@ When `shopez-mongodb` passes health checks, the one-shot `shopez-mongo-init` con
 
 ## 18. Application URLs
 
-| Service | Local URL |
-| --- | --- |
-| Customer Storefront | `http://localhost:5174` (configurable via `CLIENT_PORT`) |
-| Administrator Login | `http://localhost:5174/admin/login` |
-| Backend API | `http://localhost:8000` |
-| API Health Check | `http://localhost:8000/api/health` |
-| Mailpit Inbox | `http://localhost:8025` |
+| Service | Local URL | Live Public URL |
+| --- | --- | --- |
+| Customer Storefront | `http://localhost:5174` (configurable via `CLIENT_PORT`) | [https://shopez.rakhaproject.web.id](https://shopez.rakhaproject.web.id) |
+| Administrator Login | `http://localhost:5174/admin/login` | [https://shopez.rakhaproject.web.id/admin/login](https://shopez.rakhaproject.web.id/admin/login) |
+| Administrator Dashboard | `http://localhost:5174/admin/dashboard` | [https://shopez.rakhaproject.web.id/admin/dashboard](https://shopez.rakhaproject.web.id/admin/dashboard) |
+| Backend API | `http://localhost:8000` | [https://shopez.rakhaproject.web.id/api](https://shopez.rakhaproject.web.id/api) |
+| API Health Check | `http://localhost:8000/api/health` | [https://shopez.rakhaproject.web.id/api/health](https://shopez.rakhaproject.web.id/api/health) |
+| Mailpit Inbox | `http://localhost:8025` | *Local only (not exposed publicly)* |
 
 ---
 
@@ -411,4 +414,5 @@ ShopEZ is configured to run behind an existing Cloudflare Tunnel targeting local
 ## 25. Author
 
 **Rakha Nugroho**  
+GitHub: [@rakhanugrohopln](https://github.com/rakhanugrohopln)  
 MongoDB MERN Developer Capstone Project — *ShopEZ: One-Stop Shop for Online Purchases*
